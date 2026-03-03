@@ -1,5 +1,6 @@
 import Button, { VARIANT } from "@/components/Button";
 import LabelInput from "@/components/LabelInput";
+import { useMobileWallet } from "@wallet-ui/react-native-kit";
 import React, { useState } from "react";
 import {
   Text,
@@ -8,6 +9,8 @@ import {
   StyleSheet,
   ScrollView,
   View,
+  Alert,
+  KeyboardAvoidingView
 } from "react-native";
 
 const GOAL_TYPES = ["Workout", "Study", "Coding", "Meditation", "Custom"];
@@ -23,9 +26,27 @@ export default function CreateCommitment() {
   const [customFrequency, setCustomFrequency] = useState("")
   const [stake, setStake] = useState("");
 
+  const {sendTransaction} = useMobileWallet();
+
+  function handleGoalCreation() {
+     
+  }
+
   return (
     <ScrollView contentContainerStyle={styles.container}>
+      <KeyboardAvoidingView style={{flex: 1}}>
+
       <Text style={styles.title}>Create New Goal</Text>
+
+      <Text style={styles.label}>Title</Text>
+      <TextInput
+        style={styles.input}
+        placeholder="Enter title of your goal "
+        placeholderTextColor="#999"
+        keyboardType="numeric"
+        value={stake}
+        onChangeText={setStake}
+        />
 
       {/* Goal Type */}
 
@@ -36,7 +57,8 @@ export default function CreateCommitment() {
         INPUT_TYPES={GOAL_TYPES}
         customInput={customGoal}
         handleCustomInput={setCustomGoal}
-         > 
+        placeholder="Enter custom goal type"
+        > 
         </LabelInput>
 
       {/* Frequency */}
@@ -47,7 +69,8 @@ export default function CreateCommitment() {
         INPUT_TYPES={FREQUENCIES}
         customInput={customFrequency}
         handleCustomInput={setCustomFrequency}
-         > 
+        placeholder="Enter custom frequency"
+        > 
         </LabelInput>
 
 
@@ -60,7 +83,8 @@ export default function CreateCommitment() {
         INPUT_TYPES={DURATIONS}
         customInput={customDuration}
         handleCustomInput={setCustomDuration}
-         > 
+        placeholder="Enter custom duration"
+        > 
         </LabelInput>
 
       {/* Stake */}
@@ -72,9 +96,7 @@ export default function CreateCommitment() {
         keyboardType="numeric"
         value={stake}
         onChangeText={setStake}
-      />
-
-
+        />
 
 
       {/* Submit Button */}
@@ -84,10 +106,11 @@ export default function CreateCommitment() {
       variant={VARIANT.PRIMARY}
       buttonText="Create Goal"
       route="/(tab)/create-commitment"
-      onClick={() => {}}
-      className="mt-8 py-5">
-      </Button>
+      onClick={handleGoalCreation}
+      className="mt-8 py-5"
+      />
       </View>
+      </KeyboardAvoidingView>
     </ScrollView>
   );
 }

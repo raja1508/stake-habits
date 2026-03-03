@@ -13,7 +13,8 @@ interface LabelInputProps {
     inputType: string,
     handleInput: (input: string) => void,
     customInput: string,
-    handleCustomInput: (input: string) => void
+    handleCustomInput: (input: string) => void,
+    placeholder: string,
 }
 
 const LabelInput = (
@@ -23,7 +24,8 @@ const LabelInput = (
     handleInput, 
     inputType,
     customInput,
-    handleCustomInput
+    handleCustomInput,
+    placeholder
 }: LabelInputProps) => {
   return (
     <>
@@ -55,7 +57,7 @@ const LabelInput = (
         {inputType === "Custom" && (
         <TextInput
             style={styles.input}
-            placeholder="Enter custom goal"
+            placeholder={placeholder}
             placeholderTextColor="#999"
             value={customInput}
             onChangeText={handleCustomInput}

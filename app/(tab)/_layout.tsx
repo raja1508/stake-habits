@@ -50,7 +50,7 @@ export default function Layout() {
       />
 
       {/* SUBMIT */}
-      <Tabs.Screen
+      {/* <Tabs.Screen
         name="submit-checkins"
         options={{
           title: "Submit",
@@ -58,7 +58,7 @@ export default function Layout() {
             <FontAwesome6 name="circle-check" size={size} color={color} />
           ),
         }}
-      />
+      /> */}
 
       {/* COMMITMENTS */}
 

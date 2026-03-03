@@ -76,7 +76,7 @@ const StatusBox = ({commitments, status}: StatusBoxProps) => {
         style={status === "Active" ? styles.submitButton
           : styles.resolveButton
         }
-        onPress={() => router.push("../submit-checkins/1")}
+        onPress={() => router.push("../commitment/1")}
         >
         <Text style={styles.submitText}>
         {

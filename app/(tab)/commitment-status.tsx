@@ -1,8 +1,6 @@
 import React from "react";
 import {
-  View,
   Text,
-  TouchableOpacity,
   StyleSheet,
   ScrollView,
 } from "react-native";
@@ -93,50 +91,6 @@ const styles = StyleSheet.create({
       marginTop: 20,
       marginBottom: 10,
       fontWeight: "600",
-    },
-    commitmentBox: {
-      backgroundColor: "#1e1e1e",
-      padding: 16,
-      borderRadius: 12,
-      borderWidth: 1,
-      borderColor: "#2c2c2c",
-      marginBottom: 15,
-    },
-    commitmentTitle: {
-      fontSize: 18,
-      fontWeight: "600",
-      color: "#fff",
-      marginBottom: 8,
-    },
-    commitmentText: {
-      color: "#ccc",
-      fontSize: 14,
-      marginBottom: 6,
-    },
-    highlightText: {
-      color: "#4CAF50",
-      fontWeight: "600",
-    },
-    failedText: {
-      color: "#F44336",
-    },
-    submitButton: {
-      marginTop: 12,
-      backgroundColor: "#4CAF50",
-      padding: 12,
-      borderRadius: 10,
-      alignItems: "center",
-    },
-    resolveButton: {
-      marginTop: 12,
-      backgroundColor: "#2196F3",
-      padding: 12,
-      borderRadius: 10,
-      alignItems: "center",
-    },
-    submitText: {
-      color: "#fff",
-      fontSize: 14,
-      fontWeight: "bold",
-    },
+    }
+  
   });
